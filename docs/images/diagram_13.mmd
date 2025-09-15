@@ -1,0 +1,14 @@
+gantt
+    title Cover Traffic Timeline
+    dateFormat X
+    axisFormat %s
+
+    section Real Messages
+    A to B          :done, real1, 0, 1
+    C to D          :done, real2, 4, 1
+    E to F          :done, real3, 8, 1
+
+    section Cover Traffic
+    A to C (dummy)  :crit, cover1, 2, 1
+    B to E (dummy)  :crit, cover2, 6, 1
+    D to A (dummy)  :crit, cover3, 10, 1

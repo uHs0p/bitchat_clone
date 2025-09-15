@@ -1,0 +1,49 @@
+sequenceDiagram
+    participant U as User Interface
+    participant E as Encryption Service
+    participant F as Fragment Handler
+    participant B as BLE Transport
+    participant M as Mesh Router
+    participant S as Store & Forward
+    participant R as Remote Peer
+
+    U->>E: User sends message
+    Note over E: Generate random delay<br/>(50-500ms)
+
+    alt Private Message
+        E->>E: Encrypt with X25519<br/>shared secret
+    else Channel Message
+        E->>E: Encrypt with Argon2id<br/>derived key
+    else Broadcast
+        E->>E: Sign with Ed25519
+    end
+
+    E->>F: Encrypted payload
+
+    alt Message > 500 bytes
+        F->>F: Fragment into chunks
+        loop Each fragment
+            F->>B: Send fragment
+            Note over B: 20ms inter-fragment delay
+        end
+    else Message ≤ 500 bytes
+        F->>B: Send complete message
+    end
+
+    B->>M: Transmit packet (TTL=7)
+
+    M->>M: Check recipient
+    alt Recipient online
+        M->>R: Direct delivery
+    else Recipient offline
+        M->>S: Cache message
+        Note over S: Retain 12hrs (regular)<br/>or indefinite (favorite)
+    end
+
+    alt TTL > 0
+        M->>M: Decrement TTL
+        M->>B: Relay to other peers
+    end
+
+    Note over R: When peer comes online
+    S->>R: Deliver cached messages

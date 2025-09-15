@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant A as Sender A
+    participant B as Relay B
+    participant C as Recipient C
+
+    Note over C: Offline
+    A->>B: Send Message
+    B->>B: Store in Cache
+    B--xC: Delivery Failed<br/>(Recipient Offline)
+
+    Note over C: Comes Online
+    C->>B: Announce Presence
+    B->>C: Deliver Cached Messages
+    Note over C: Messages Received

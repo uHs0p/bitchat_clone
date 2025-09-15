@@ -1,0 +1,45 @@
+graph TB
+    subgraph "Application Layer"
+        UI[Chat UI]
+        CMD[Commands]
+        ROOM[Channel Management]
+    end
+
+    subgraph "Service Layer"
+        ENC[Encryption Service]
+        RETRY[Message Retry Service]
+        RETAIN[Message Retention Service]
+        COMP[Compression Service]
+        BATT[Battery Optimizer]
+    end
+
+    subgraph "Mesh Network Layer"
+        ROUTE[Message Router]
+        RELAY[Relay Engine]
+        STORE[Store & Forward Cache]
+    end
+
+    subgraph "Transport Layer"
+        PROTO[Binary Protocol]
+        FRAG[Fragment Handler]
+        BLE[BLE Central/Peripheral]
+    end
+
+    UI & CMD & ROOM --> ENC & RETRY & RETAIN & COMP & BATT
+    ENC & RETRY & RETAIN & COMP & BATT --> ROUTE & RELAY & STORE
+    ROUTE & RELAY & STORE --> PROTO & FRAG & BLE
+
+    style UI fill:#e1f5fe
+    style CMD fill:#e1f5fe
+    style ROOM fill:#e1f5fe
+    style ENC fill:#f3e5f5
+    style RETRY fill:#f3e5f5
+    style RETAIN fill:#f3e5f5
+    style COMP fill:#f3e5f5
+    style BATT fill:#f3e5f5
+    style ROUTE fill:#e8f5e9
+    style RELAY fill:#e8f5e9
+    style STORE fill:#e8f5e9
+    style PROTO fill:#fff3e0
+    style FRAG fill:#fff3e0
+    style BLE fill:#fff3e0

@@ -1,0 +1,45 @@
+graph TD
+    subgraph "Physical Space (e.g., Conference, Protest, Disaster Area)"
+        subgraph "Zone A"
+            A1["Alice\n📱"]
+            A2["Bob\n📱"]
+            A3["Carol\n📱"]
+        end
+
+        subgraph "Zone B"
+            B1["Dave\n📱"]
+            B2["Eve\n📱"]
+            B3["Frank\n📱"]
+        end
+
+        subgraph "Zone C"
+            C1["Grace\n📱"]
+            C2["Henry\n📱"]
+            C3["Iris\n📱"]
+        end
+    end
+
+    A1 -.->|BLE| A2
+    A2 -.->|BLE| A3
+    A1 -.->|BLE| A3
+
+    B1 -.->|BLE| B2
+    B2 -.->|BLE| B3
+    B1 -.->|BLE| B3
+
+    C1 -.->|BLE| C2
+    C2 -.->|BLE| C3
+    C1 -.->|BLE| C3
+
+    A3 ==>|Bridge| B1
+    B3 ==>|Bridge| C1
+
+    style A1 fill:#e3f2fd
+    style A2 fill:#e3f2fd
+    style A3 fill:#e3f2fd
+    style B1 fill:#f3e5f5
+    style B2 fill:#f3e5f5
+    style B3 fill:#f3e5f5
+    style C1 fill:#e8f5e9
+    style C2 fill:#e8f5e9
+    style C3 fill:#e8f5e9

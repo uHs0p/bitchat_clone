@@ -1,0 +1,13 @@
+graph LR
+    M[Message] --> C{Size > 100 bytes?}
+    C -->|Yes| E[Entropy Check]
+    C -->|No| T[Transmit Raw]
+    E --> H{High Entropy?}
+    H -->|No| L[LZ4 Compress]
+    H -->|Yes| T
+    L --> S[30-70% Smaller]
+    S --> T
+
+    style M fill:#e3f2fd
+    style L fill:#c8e6c9
+    style S fill:#a5d6a7

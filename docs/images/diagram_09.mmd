@@ -1,0 +1,21 @@
+stateDiagram-v2
+    [*] --> Discovery
+    Discovery --> Joined: /j #channel
+    Joined --> PasswordPrompt: Channel is protected
+    Joined --> Unlocked: Channel is public
+    PasswordPrompt --> Unlocked: Correct password
+    PasswordPrompt --> PasswordPrompt: Wrong password
+    Unlocked --> [*]: Leave channel
+
+    state Discovery {
+        [*] --> Scanning
+        Scanning --> Found: Channel activity detected
+    }
+
+    state Unlocked {
+        [*] --> Active
+        Active --> Sending: Send message
+        Sending --> Active: Message sent
+        Active --> Receiving: Receive message
+        Receiving --> Active: Message displayed
+    }

@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant M as Mesh Network
+    participant G as Gateway Service
+    participant N as Nostr Client
+    participant R as Nostr Relay
+
+    M->>G: Message for remote delivery
+    G->>G: Check opt-in status
+
+    alt Channel allows bridging
+        G->>N: Convert to Nostr event
+        Note over N: Add bitchat metadata<br/>Maintain encryption
+        N->>R: Publish event
+        R->>R: Store and relay
+    else Local only
+        G->>M: Keep within mesh
+    end
+
+    R->>N: New bitchat event
+    N->>G: Convert to bitchat message
+    G->>M: Inject into local mesh
