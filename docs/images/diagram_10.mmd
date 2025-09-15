@@ -1,0 +1,33 @@
+classDiagram
+    class BitchatPacket {
+        +uint8 version
+        +uint8 type
+        +bytes[8] senderID
+        +bytes[8] recipientID
+        +uint64 timestamp
+        +uint8 ttl
+        +bytes[] payload
+        +bytes[64] signature
+    }
+
+    class PacketHeader {
+        <<1 byte>> version
+        <<1 byte>> type
+        <<8 bytes>> senderID
+        <<8 bytes>> recipientID
+    }
+
+    class PacketBody {
+        <<8 bytes>> timestamp
+        <<1 byte>> ttl
+        <<variable>> payload
+    }
+
+    class PacketSignature {
+        <<64 bytes>> Ed25519 signature
+        <<optional>> May be omitted
+    }
+
+    BitchatPacket --> PacketHeader
+    BitchatPacket --> PacketBody
+    BitchatPacket --> PacketSignature

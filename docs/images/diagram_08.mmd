@@ -1,0 +1,14 @@
+graph LR
+    P[Password] --> A[Argon2id]
+    A --> K[256-bit Key]
+    K --> AES[AES-256-GCM]
+
+    S[Salt - SHA256 of channelName] --> A
+    I[Iterations - 10] --> A
+    M[Memory - 64MB] --> A
+    T[Parallelism - 4] --> A
+
+    style P fill:#ffccbc
+    style A fill:#b3e5fc
+    style K fill:#c8e6c9
+    style AES fill:#d1c4e9

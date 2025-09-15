@@ -1,0 +1,21 @@
+graph TB
+    subgraph "Local Mesh Network"
+        L1[Peer A] -.->|BLE| L2[Peer B]
+        L2 -.->|BLE| L3[Peer C]
+        L3 -.->|BLE| GW[Gateway Peer]
+    end
+
+    subgraph "Internet Bridge"
+        GW ==>|Optional| NR[Nostr Relay]
+    end
+
+    subgraph "Remote Mesh Network"
+        NR ==>|Optional| GW2[Gateway Peer]
+        GW2 -.->|BLE| R1[Peer D]
+        GW2 -.->|BLE| R2[Peer E]
+        R1 -.->|BLE| R3[Peer F]
+    end
+
+    style GW fill:#ffeb3b
+    style GW2 fill:#ffeb3b
+    style NR fill:#9c27b0,color:#fff

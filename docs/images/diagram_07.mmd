@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant Alice
+    participant Bob
+
+    Alice->>Bob: Announce (includes public key)
+    Note over Bob: Stores Alice's public key
+
+    Bob->>Alice: Key Exchange Request<br/>(Bob's public key)
+    Note over Alice: Derives shared secret<br/>using X25519
+
+    Alice->>Bob: Key Exchange Response<br/>(Encrypted with shared secret)
+    Note over Bob: Derives shared secret<br/>verifies response
+
+    Alice->>Bob: Encrypted Message<br/>(AES-256-GCM)
+    Bob->>Alice: Encrypted Response<br/>(AES-256-GCM)
+
+    Note over Alice,Bob: Forward Secrecy Achieved

@@ -1,0 +1,19 @@
+graph LR
+    subgraph "Without Randomization"
+        U1[User Types] -->|0ms| T1[Transmit]
+        U2[User Types] -->|0ms| T2[Transmit]
+        U3[User Types] -->|0ms| T3[Transmit]
+    end
+
+    subgraph "With Randomization"
+        V1[User Types] -->|127ms| R1[Transmit]
+        V2[User Types] -->|394ms| R2[Transmit]
+        V3[User Types] -->|51ms| R3[Transmit]
+    end
+
+    style U1 fill:#ffcdd2
+    style U2 fill:#ffcdd2
+    style U3 fill:#ffcdd2
+    style V1 fill:#c8e6c9
+    style V2 fill:#c8e6c9
+    style V3 fill:#c8e6c9

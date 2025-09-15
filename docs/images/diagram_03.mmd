@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant A as Device A
+    participant B as Device B
+    participant C as Device C
+
+    Note over A,C: Discovery Phase
+    A->>B: Advertise (Peripheral)
+    B->>C: Advertise (Peripheral)
+    B->>A: Scan & Connect (Central)
+    C->>B: Scan & Connect (Central)
+
+    Note over A,C: Communication Phase
+    A->>B: Message
+    B->>A: Response
+    B->>C: Message
+    C->>B: Response
+
+    Note over A: Acts as both<br/>Central & Peripheral
+    Note over B: Acts as both<br/>Central & Peripheral
+    Note over C: Acts as both<br/>Central & Peripheral

@@ -1,0 +1,24 @@
+graph TD
+    O[Original Message<br/>10KB] --> F[Fragment Handler]
+
+    F --> F1[Fragment 1<br/>START<br/>500 bytes]
+    F --> F2[Fragment 2<br/>CONTINUE<br/>500 bytes]
+    F --> F3[Fragment 3<br/>CONTINUE<br/>500 bytes]
+    F --> FN[Fragment N<br/>END<br/>≤500 bytes]
+
+    F1 -->|20ms delay| T1[Transmit]
+    F2 -->|20ms delay| T2[Transmit]
+    F3 -->|20ms delay| T3[Transmit]
+    FN -->|20ms delay| TN[Transmit]
+
+    T1 --> R[Reassembly Buffer]
+    T2 --> R
+    T3 --> R
+    TN --> R
+
+    R --> M[Complete Message<br/>10KB]
+
+    style O fill:#bbdefb
+    style M fill:#c8e6c9
+    style F fill:#fff3e0
+    style R fill:#f8bbd0
